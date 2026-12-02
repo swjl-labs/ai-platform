@@ -139,6 +139,16 @@ in every place the platform keeps it, and the request itself is recorded without
 7. The time limit for answering a request is set in each app's privacy notice; backups follow
    Supabase's retention.
 
+## Moving or adding a repository (decision 02/12/2026, Hub rows 362 and 363)
+
+For every app that reaches the repositories (today Claude and Vercel), after a repository moves to a new owner or a new one is added:
+
+1. **Installation:** the app's installation on the owner lists the repository (organisation Settings > GitHub Apps > Configure > Repository access). John does this (organisation admin).
+2. **Reconnect:** each project that uses the repository is reconnected to the new address (Vercel: project Settings > Git, Disconnect, then Connect). The dashboard can show the new name while still using the old link.
+3. **One real event per app:** Vercel builds a push by itself; Claude pushes a branch and opens a pull request.
+4. **Live product last:** prj02 moves last and is checked right after (scheduler ticks answer 200, John sends the bot a test message).
+5. **Read back every setting changed** (GitHub API or dashboard): a save can fail without a visible error, for example when GitHub asks John to confirm access.
+
 ## Working with John
 
 - Work one step at a time, with the sequence numbered and announced up front.
